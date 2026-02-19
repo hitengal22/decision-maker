@@ -1,0 +1,281 @@
+---
+import background from "../assets/background.svg";
+import dice from "../assets/dice.svg";
+---
+
+<div id="container">
+  <img id="background" src={background.src} alt="" fetchpriority="high" />
+
+  <main>
+    <h1>Can't decide? Let luck choose for you.</h1>
+    <h2>Enter your options and get a random decision instantly.</h2>
+
+    <section id="hero">
+      <div class="item-list">
+        <div id="rows">
+          <div class="row">
+            <label for="item0">Add Choice</label>
+
+            <div class="input-group">
+              <input type="text" id="item0" name="items[]" placeholder="Enter choice here..." />
+            </div>
+          </div>
+        </div>
+        <div class="action">
+            <button type="button" id="addNewItem">Add new choice</button>
+            <button id="lets-decide">Decide for me <img src={dice.src} alt="dice" width="24" height="24" /></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="overlay" hidden>
+    <div id="loader">
+      <img
+        src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"
+        alt="Shuffling..."
+      />
+      <p>Deciding...</p>
+    </div>
+
+    <div id="result-popup" hidden>
+      <h2>🎉 Decision Made! 🎉</h2>
+      <p id="result-text"></p>
+      <button id="close-popup">Awesome!</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const addButton = document.getElementById("addNewItem");
+  const rowsContainer = document.getElementById("rows");
+  const decideBtn = document.getElementById("lets-decide");
+
+  const overlay = document.getElementById("overlay");
+  const loader = document.getElementById("loader");
+  const popup = document.getElementById("result-popup");
+  const resultText = document.getElementById("result-text");
+  const closePopup = document.getElementById("close-popup");
+
+  addButton.addEventListener("click", () => {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    row.innerHTML = `
+      <label for="item${rowsContainer.children.length}">Enter Choice</label>
+      <div class="input-group">
+        <input type="text" id="item${rowsContainer.children.length}" name="items[]" placeholder="Enter choice here..." />
+        <button type="button" class="remove">✕</button>
+      </div>
+    `;
+
+    rowsContainer.appendChild(row);
+  });
+
+  rowsContainer.addEventListener("click", (e) => {
+    if (e.target.classList.contains("remove")) {
+      e.target.closest(".row").remove();
+    }
+  });
+
+  decideBtn.addEventListener("click", () => {
+    const inputs = [...document.querySelectorAll('input[name="items[]"]')]
+      .map((input) => input.value.trim())
+      .filter(Boolean);
+
+    if (!inputs.length) {
+      alert("Please add at least one item 🙂");
+      return;
+    }
+
+    // Show shuffle drama
+    overlay.hidden = false;
+    loader.hidden = false;
+    popup.hidden = true;
+
+    setTimeout(() => {
+      const randomItem = inputs[Math.floor(Math.random() * inputs.length)];
+
+      loader.hidden = true;
+      popup.hidden = false;
+      resultText.textContent = `✨ You should do: ${randomItem} ✨`;
+    }, 2000);
+  });
+
+  closePopup.addEventListener("click", () => {
+    overlay.hidden = true;
+  });
+</script>
+
+<style is:global>
+  #background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    filter: blur(100px);
+  }
+
+  #container {
+    height: 100%;
+  }
+
+  main {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 12rem;
+  }
+
+  main h1 {
+    font-size: 5dvh;
+    font-weight: 900;
+    margin: 0;
+    margin-bottom: 8px;
+    color: #111;
+    text-align: center;
+  }
+
+  #hero {
+    padding: 16px;
+    width: 600px;
+  }
+
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .input-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  input {
+    padding: 8px 8px;
+    border-bottom: 4px solid #000;
+    color:#000;
+    width: 100%;
+    font-size: 16px;
+}
+
+  .remove {
+    background: #ff4d4f;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+
+  .remove:hover {
+    opacity: 0.9;
+  }
+
+  #addNewItem {
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: #c675f4;
+    border-bottom: 10px solid #000;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  #addNewItem:hover {
+    background-color: #d63ff4;
+  }
+
+  #lets-decide {
+    padding: 10px 16px;
+    border-radius: 0px;
+    cursor: pointer;
+    background-color: #f475e7;
+    border-bottom: 10px solid #000;
+    border-spacing: 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #lets-decide:hover {
+    background-color: #f43fce;
+  }
+
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+
+  /* IMPORTANT: respect hidden attribute */
+  #overlay[hidden] {
+    display: none;
+  }
+
+  #overlay:not([hidden]) {
+    display: flex;
+  }
+
+  #loader,
+  #result-popup {
+    background: white;
+    padding: 24px 32px;
+    border-radius: 16px;
+    text-align: center;
+    animation: pop 0.4s ease;
+  }
+
+  #loader img {
+    width: 120px;
+    margin-bottom: 12px;
+  }
+
+  #loader p {
+    font-weight: 700;
+  }
+
+  #result-popup h2 {
+    margin-bottom: 12px;
+  }
+
+  #result-text {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  #close-popup {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>

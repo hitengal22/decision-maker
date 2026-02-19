@@ -1,23 +1,111 @@
+---
+import "../styles/global.css";
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>Decision Maker - Let Luck Decide for You</title>
+    <meta
+      name="description"
+      content="Confused between multiple choices? Enter your options and let our Decision Maker randomly pick the best choice for you. Simple, fast, and free."
+    />
+
+    <meta
+      name="keywords"
+      content="decision maker, random choice picker, choose for me, coin toss online, decision helper, random selector"
+    />
+
+    <meta name="author" content="Decision Maker" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://decision-maker.vercel.app" />
+
+    <!-- OG TAGS -->
+    <meta property="og:title" content="Decision Maker - Let Luck Decide" />
+    <meta
+      property="og:description"
+      content="Can't decide between options? Enter your choices and get a random decision instantly."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://decision-maker.vercel.app" />
+    <meta
+      property="og:image"
+      content="https://decision-maker.vercel.app/og-image.png"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Decision Maker - Let Luck Decide" />
+    <meta
+      name="twitter:description"
+      content="Enter your choices and let our tool randomly pick one for you."
+    />
+    <meta
+      name="twitter:image"
+      content="https://decision-maker.vercel.app/og-image.png"
+    />
+
+    <!-- GET JSON-LD -->
+    <script is:inline type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Decision Maker",
+        "url": "https://decision-maker.vercel.app",
+        "description": "A simple online tool that helps users make decisions by randomly selecting one option from multiple choices.",
+        "applicationCategory": "Utility",
+        "operatingSystem": "All"
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+
+
+	<footer>
+		<h1>Decision Maker - Random Choice Picker</h1>
+
+<p>
+Decision Maker is a free online tool that helps you choose between multiple options.
+If you are confused and unable to decide, simply enter your choices and let luck pick
+one for you instantly.
+</p>
+	</footer>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    font-family:
+      Outfit,
+      serif,
+      ui-sans-serif,
+      system-ui,
+      sans-serif,
+      Apple Color Emoji,
+      Segoe UI Emoji,
+      Segoe UI Symbol,
+      Noto Color Emoji;
+  }
+
+  footer {
+	margin-top: 4rem;
+	padding: 2rem;
+	text-align: center;
+  }
 </style>
