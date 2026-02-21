@@ -16,44 +16,44 @@ import "../styles/global.css";
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
-    <title>Decision Maker - Let Luck Decide for You</title>
+    <title>AI Decider - Let Luck Decide for You</title>
     <meta
       name="description"
-      content="Confused between multiple choices? Enter your options and let our Decision Maker randomly pick the best choice for you. Simple, fast, and free."
+      content="Confused between multiple choices? Enter your options and let our AI Decider randomly pick the best choice for you. Simple, fast, and free."
     />
 
     <meta
       name="keywords"
-      content="decision maker, random choice picker, choose for me, coin toss online, decision helper, random selector"
+      content="decision maker, AI Decider, random choice picker, choose for me, coin toss online, decision helper, random selector"
     />
 
-    <meta name="author" content="Decision Maker" />
+    <meta name="author" content="AI Decider" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://decision-maker.vercel.app" />
+    <link rel="canonical" href="https://ai-decider.vercel.app" />
 
     <!-- OG TAGS -->
-    <meta property="og:title" content="Decision Maker - Let Luck Decide" />
+    <meta property="og:title" content="AI Decider - Let Luck Decide" />
     <meta
       property="og:description"
       content="Can't decide between options? Enter your choices and get a random decision instantly."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://decision-maker.vercel.app" />
+    <meta property="og:url" content="https://ai-decider.vercel.app" />
     <meta
       property="og:image"
-      content="https://decision-maker.vercel.app/og-image.png"
+      content="https://ai-decider.vercel.app/og-image.png"
     />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Decision Maker - Let Luck Decide" />
+    <meta name="twitter:title" content="AI Decider - Let Luck Decide" />
     <meta
       name="twitter:description"
       content="Enter your choices and let our tool randomly pick one for you."
     />
     <meta
       name="twitter:image"
-      content="https://decision-maker.vercel.app/og-image.png"
+      content="https://ai-decider.vercel.app/og-image.png"
     />
 
     <!-- GET JSON-LD -->
@@ -61,8 +61,8 @@ import "../styles/global.css";
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Decision Maker",
-        "url": "https://decision-maker.vercel.app",
+        "name": "AI Decider",
+        "url": "https://ai-decider.vercel.app",
         "description": "A simple online tool that helps users make decisions by randomly selecting one option from multiple choices.",
         "applicationCategory": "Utility",
         "operatingSystem": "All"
@@ -74,10 +74,10 @@ import "../styles/global.css";
 
 
 	<footer>
-		<h1>Decision Maker - Random Choice Picker</h1>
+		<h1>AI Decider - Random Choice Picker</h1>
 
 <p>
-Decision Maker is a free online tool that helps you choose between multiple options.
+AI Decider is a free online tool that helps you choose between multiple options.
 If you are confused and unable to decide, simply enter your choices and let luck pick
 one for you instantly.
 </p>
@@ -104,8 +104,33 @@ one for you instantly.
   }
 
   footer {
-	margin-top: 4rem;
-	padding: 2rem;
-	text-align: center;
+    margin-top: 4rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    text-align: center;
+    font-size: clamp(12px, 2vw, 16px);
+    word-wrap: break-word;
+  }
+
+  footer h1 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    margin: 0 0 1rem 0;
+  }
+
+  footer p {
+    margin: 0;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    html,
+    body {
+      height: auto;
+      min-height: 100dvh;
+    }
+
+    footer {
+      margin-top: 2rem;
+    }
   }
 </style>
